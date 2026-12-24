@@ -1,6 +1,6 @@
 /** 共享业务常量 */
-export const DEFAULT_INITIATOR_NAME = '乙方（租客）';
-export const DEFAULT_COUNTERPARTY_NAME = '甲方（房东）';
+export const DEFAULT_INITIATOR_NAME = '甲方';
+export const DEFAULT_COUNTERPARTY_NAME = '乙方';
 export const PASSCODE_MIN_LEN = 4;
 export const PASSCODE_MAX_LEN = 6;
 export const MIN_EXPIRE_DAYS = 1;
@@ -129,7 +129,7 @@ export interface ManageEnvelopeResponse {
   downloadUrl?: string;
 }
 
-/** 房东签署页视图响应（未解锁时不返回 pageCount/fields） */
+/** 对方签署页视图响应（未解锁时不返回 pageCount/fields） */
 export interface SignEnvelopeViewResponse {
   title: string;
   status: EnvelopeStatus;
@@ -145,7 +145,7 @@ export interface SignEnvelopeViewResponse {
   downloadUrl?: string;
 }
 
-/** 房东提交签署成功响应 */
+/** 对方提交签署成功响应 */
 export interface SubmitSignatureResponse {
   status: 'completed';
   completedAt: string;

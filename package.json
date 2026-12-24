@@ -2,7 +2,7 @@
   "name": "hand-sign",
   "private": true,
   "version": "1.0.0",
-  "description": "自托管精简版在线电子双签系统（适合异地租房合同签署）",
+  "description": "自托管精简版在线电子双签系统（支持 PDF 与多图上传、手机微信零门槛手写签字与防篡改存证）",
   "license": "MIT",
   "type": "module",
   "workspaces": [

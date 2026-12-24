@@ -135,7 +135,7 @@ describe('full API lifecycle & security gates', () => {
 
       // 5. 正常上传 2 页 PDF 并读取预览
       const fd = new FormData();
-      fd.append('files', new Blob([pdfBytes], { type: 'application/pdf' }), '阳光花园租房合同.pdf');
+      fd.append('files', new Blob([pdfBytes], { type: 'application/pdf' }), '项目合作协议.pdf');
       const prepRes = await h.app.request('/api/envelopes/prepare', {
         method: 'POST',
         headers: { cookie: adminCookie, 'cf-connecting-ip': '203.0.113.42' },
@@ -151,7 +151,7 @@ describe('full API lifecycle & security gates', () => {
       assert.equal(previewRes.status, 200);
       assert.equal(previewRes.headers.get('cache-control'), 'private, no-store');
 
-      // 6. 发布合同（设置 4 位房东口令 5821）
+      // 6. 发布合同（设置 4 位对方查看口令 5821）
       const pubRes = await h.app.request(`/api/envelopes/${prep.id}/publish`, {
         method: 'POST',
         headers: {
@@ -161,9 +161,9 @@ describe('full API lifecycle & security gates', () => {
           'user-agent': 'Chrome/130 Macintosh',
         },
         body: JSON.stringify({
-          title: '阳光花园租房合同',
-          initiatorName: '乙方（租客）',
-          counterpartyName: '甲方（房东）',
+          title: '项目合作协议',
+          initiatorName: '甲方',
+          counterpartyName: '乙方',
           counterpartyPasscode: '5821',
           expireDays: 7,
           fields: [

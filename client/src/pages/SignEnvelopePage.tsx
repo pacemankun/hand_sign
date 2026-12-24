@@ -28,7 +28,7 @@ export function SignEnvelopePage({ signToken }: { signToken: string }) {
   // PDF 文档
   const [pdfDoc, setPdfDoc] = useState<PdfDocumentHandle | null>(null);
 
-  // 房东手写签名
+  // 对方手写签名
   const [signModalOpen, setSignModalOpen] = useState(false);
   const [confirmLockOpen, setConfirmLockOpen] = useState(false);
   const [previewDataUrl, setPreviewDataUrl] = useState<string | null>(null);

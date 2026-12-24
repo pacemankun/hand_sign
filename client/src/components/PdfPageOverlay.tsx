@@ -25,7 +25,7 @@ interface PdfPageOverlayProps {
   editable?: boolean;
   initiatorName: string;
   counterpartyName: string;
-  /** 签署模式下房东已画好但尚未提交的预览签名 */
+  /** 签署模式下对方已画好但尚未提交的预览签名 */
   counterpartyPreviewDataUrl?: string | null;
   onUpdateField?: (id: string, patch: Partial<OverlayField>) => void;
   onDeleteField?: (id: string) => void;
@@ -244,7 +244,7 @@ export function PdfPageOverlay({
             );
           }
 
-          // 只读 / 房东签署视图
+          // 只读 / 对方签署视图
           const hasPreviewImg = isInit ? Boolean(field.imageUrl) : Boolean(counterpartyPreviewDataUrl);
           const dateText = isInit ? formatDateFromIso(field.signedAt) : formatTodayDateCn();
 

@@ -63,10 +63,12 @@ describe('crypto & security helpers', () => {
       assert.notEqual(encrypted, plain);
       assert.equal(decryptToken(encrypted, key), plain);
 
-      // 篡改密文末尾字节应抛错
+      // 篡改密文真实字节应抛错（避免只改动 base64url 末尾忽略填充位）
       const parts = encrypted.split(':');
       assert.equal(parts.length, 3);
-      const tampered = `${parts[0]}:${parts[1]}:${parts[2].slice(0, -1)}${parts[2].endsWith('A') ? 'B' : 'A'}`;
+      const rawCipher = Buffer.from(parts[2], 'base64url');
+      rawCipher[0] ^= 0xff;
+      const tampered = `${parts[0]}:${parts[1]}:${rawCipher.toString('base64url')}`;
       assert.throws(() => decryptToken(tampered, key));
 
       // 错误密钥解密应抛错
@@ -159,25 +161,25 @@ describe('http-utils & config', () => {
 
   it('buildShareText 在有口令时提示单独发送且不含明文口令', () => {
     const withPass = buildShareText({
-      title: 'XX小区租房合同',
+      title: '通用合作协议',
       signUrl: 'https://sign.example.com/sign/abc',
       hasPasscode: true,
-      counterpartyName: '甲方（房东）',
+      counterpartyName: '乙方',
     });
     assert.ok(withPass.includes('https://sign.example.com/sign/abc'));
     assert.ok(withPass.includes('口令将单独发给您'));
 
     const withoutPass = buildShareText({
-      title: 'XX小区租房合同',
+      title: '通用合作协议',
       signUrl: 'https://sign.example.com/sign/abc',
       hasPasscode: false,
-      counterpartyName: '甲方（房东）',
+      counterpartyName: '乙方',
     });
     assert.ok(!withoutPass.includes('口令将单独发给您'));
   });
 
   it('encodeContentDisposition、summarizeUserAgent、formatShanghaiDate 输出规范', () => {
-    assert.ok(encodeContentDisposition('租房合同.pdf').includes("filename*=UTF-8''"));
+    assert.ok(encodeContentDisposition('合作协议.pdf').includes("filename*=UTF-8''"));
     assert.ok(summarizeUserAgent('Mozilla/5.0 MicroMessenger/8.0 iPhone').includes('微信'));
     // UTC 2026-12-24 20:00:00 在东八区是 2026-12-25
     assert.equal(formatShanghaiDate('2026-12-24T20:00:00.000Z'), '2026-12-25');

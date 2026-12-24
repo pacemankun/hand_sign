@@ -291,7 +291,7 @@ export function CreateWizardPage({ navigate }: { navigate: (to: string) => void 
     }
     const cleanPass = counterpartyPasscode.trim();
     if (cleanPass && !/^[A-Za-z0-9]{4,6}$/.test(cleanPass)) {
-      setErrorMsg('房东查看口令须为 4~6 位数字或字母（不需要可留空）');
+      setErrorMsg('查看口令须为 4~6 位数字或字母（不需要可留空）');
       return;
     }
     if (!signatureDataUrl) {
@@ -443,7 +443,7 @@ export function CreateWizardPage({ navigate }: { navigate: (to: string) => void 
             <div>
               <h1 className="text-2xl font-semibold text-[#17222b]">发起在线合同双签</h1>
               <p className="mt-1.5 text-sm text-[#53606c]">
-                上传内容已定稿的合同文件，您先签字并生成微信专属链接，外地房东点开即可直接签署。
+                上传内容已定稿的合同或文件，您先签字并生成专属签署链接，对方在手机或电脑点开即可直接签署。
               </p>
             </div>
 
@@ -592,7 +592,7 @@ export function CreateWizardPage({ navigate }: { navigate: (to: string) => void 
 
             <div className="flex items-center justify-center gap-2 pt-4 text-xs text-[#6c7781]">
               <ShieldCheck className="h-4 w-4 text-[#0f5c6e]" />
-              本地自签名防篡改存证 · 适合租房合同、确认函与收据双签
+              本地自签名防篡改存证 · 适合各类合同、协议、确认函与收据在线双签
             </div>
           </div>
         )}
@@ -710,7 +710,7 @@ export function CreateWizardPage({ navigate }: { navigate: (to: string) => void 
             <div>
               <h2 className="text-xl font-semibold text-[#17222b]">填写合同信息并先签字</h2>
               <p className="mt-1 text-sm text-[#53606c]">
-                您的签名将同步应用到全部 {initCount} 处「{initiatorName}」签名位；完成后生成房东专属链接。
+                您的签名将同步应用到全部 {initCount} 处「{initiatorName}」签名位；完成后生成对方专属签署链接。
               </p>
             </div>
 
@@ -721,7 +721,7 @@ export function CreateWizardPage({ navigate }: { navigate: (to: string) => void 
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   maxLength={100}
-                  placeholder="例如：XX小区3栋802室租房合同"
+                  placeholder="例如：合作协议 / 项目确认单"
                   className="h-11 w-full rounded-xl border border-[#d6d3ca] px-3.5 text-sm outline-none focus:border-[#0f5c6e] focus:ring-2 focus:ring-[#0f5c6e]/15"
                 />
               </div>
@@ -729,7 +729,7 @@ export function CreateWizardPage({ navigate }: { navigate: (to: string) => void 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-sm font-medium text-[#17222b]">
-                    房东查看口令（可选）
+                    查看口令（可选）
                   </label>
                   <input
                     value={counterpartyPasscode}

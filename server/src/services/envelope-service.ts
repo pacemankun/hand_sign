@@ -346,7 +346,7 @@ export function getDraftOriginalPdf(deps: ServiceDeps, envelopeId: string): {
   return { bytes: fs.readFileSync(absPath), filename: row.original_filename };
 }
 
-/** 步骤 3：发起方完成签名并发布合同，生成管理链接与房东专属签署链接 */
+/** 步骤 3：发起方完成签名并发布合同，生成管理链接与对方专属签署链接 */
 export function publishEnvelope(
   deps: ServiceDeps,
   envelopeId: string,
@@ -599,7 +599,7 @@ export function assertSignAuthorized(
   }
 }
 
-/** 获取房东签署页视图（未解锁时严禁返回 pageCount/fields） */
+/** 获取对方签署页视图（未解锁时严禁返回 pageCount/fields） */
 export function getSignView(
   deps: ServiceDeps,
   signToken: string,
@@ -659,7 +659,7 @@ export function getSignView(
   return base;
 }
 
-/** 校验房东查看口令 */
+/** 校验对方查看口令 */
 export function verifySignPasscode(
   deps: ServiceDeps,
   signToken: string,
@@ -679,7 +679,7 @@ export function verifySignPasscode(
   return { ok, envelopeId: row.id };
 }
 
-/** 获取待签 PDF（供房东端预览） */
+/** 获取待签 PDF（供对方端预览） */
 export function getSignDocumentPdf(
   deps: ServiceDeps,
   signToken: string,
@@ -697,7 +697,7 @@ export function getSignDocumentPdf(
   return fs.readFileSync(absPath);
 }
 
-/** 获取发起方签名图片（供房东签署前核对真实笔迹） */
+/** 获取发起方签名图片（供对方签署前核对真实笔迹） */
 export function getInitiatorFieldImage(
   deps: ServiceDeps,
   signToken: string,
@@ -723,7 +723,7 @@ export function getInitiatorFieldImage(
   return fs.readFileSync(absPath);
 }
 
-/** 房东提交签名：互斥锁 + 临时文件 + SQLite 条件更新 + 原子重命名 */
+/** 对方提交签名：互斥锁 + 临时文件 + SQLite 条件更新 + 原子重命名 */
 export async function submitCounterpartySignature(
   deps: ServiceDeps,
   signToken: string,
@@ -878,7 +878,7 @@ export async function submitCounterpartySignature(
   });
 }
 
-/** 下载最终已签名 PDF（房东端） */
+/** 下载最终已签名 PDF（对方端） */
 export function getSignDownload(
   deps: ServiceDeps,
   signToken: string,
