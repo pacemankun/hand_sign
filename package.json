@@ -1,0 +1,23 @@
+{
+  "name": "hand-sign",
+  "private": true,
+  "version": "1.0.0",
+  "description": "自托管精简版在线电子双签系统（适合异地租房合同签署）",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "npm run build --workspace=shared && node --input-type=module -e \"import('node:child_process').then(({spawn})=>{const opts={stdio:'inherit',shell:true};const s=spawn('npm run dev --workspace=server',opts);const c=spawn('npm run dev --workspace=client',opts);const bye=()=>{s.kill();c.kill();process.exit(0);};process.on('SIGINT',bye);process.on('SIGTERM',bye);})\"",
+    "build": "npm run build --workspace=shared && npm run build --workspace=server && npm run build --workspace=client",
+    "start": "node server/dist/index.js",
+    "test": "npm run test --workspace=server",
+    "typecheck": "npm run build --workspace=shared && npm run typecheck --workspace=shared && npm run typecheck --workspace=server && npm run typecheck --workspace=client"
+  }
+}

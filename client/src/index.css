@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #f5f4f0;
+  --surface-card: #ffffff;
+  --border-subtle: #e3e1da;
+  --text-primary: #17222b;
+  --text-secondary: #53606c;
+  --brand-primary: #0f5c6e;
+  --brand-hover: #0b4654;
+  --brand-soft: #e6f2f5;
+  --accent-sign: #c25e00;
+  --accent-sign-soft: #fff5ea;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 等宽哈希显示 */
+.font-mono-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 签名画板禁止浏览器默认滚动与下拉刷新 */
+.sign-canvas {
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 手机竖屏下模拟横屏签字覆盖层 */
+.landscape-pad-rotated {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100dvh;
+  height: 100dvw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}

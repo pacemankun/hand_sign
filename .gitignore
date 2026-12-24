@@ -1,0 +1,14 @@
+node_modules/
+data/
+.env
+.env.local
+dist/
+shared/dist/
+server/dist/
+client/dist/
+*.p12
+*.key
+*.pass
+*.log
+.DS_Store
+.superpowers/
