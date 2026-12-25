@@ -14,7 +14,7 @@
   - 使用与部署说明：[README.md](./README.md)
   - 架构设计规格：[docs/superpowers/specs/2026-12-24-hand-sign-design.md](./docs/superpowers/specs/2026-12-24-hand-sign-design.md)
   - 实现计划：[docs/superpowers/plans/2026-12-24-hand-sign.md](./docs/superpowers/plans/2026-12-24-hand-sign.md)
-- **当前状态**：已完成首版开发、全量单元测试/集成测试（32/32 通过）、真实浏览器端到端验证（桌面端发起 + `390×844` 手机端解锁签字 + 管理页核验）、独立代码审查修复与文案通用化改造，并已在家庭 24 小时 Mac mini 上线运行。
+- **当前状态**：已完成首版开发、全量单元测试/集成测试（32/32 通过）、真实浏览器端到端验证（桌面端发起 + `390×844` 手机端解锁签字 + 管理页核验）、独立代码审查修复、文案通用化改造及标签页图标（`favicon.svg`），已在家庭 24 小时 Mac mini 上线并完成真实重启无人值守自动恢复实测。
 
 ---
 
@@ -43,6 +43,8 @@ hand_sign/
 │   │   └── index.ts                   # 入口与定时清理任务
 │   └── tests/                         # node:test + tsx（5 个测试文件，32 用例）
 ├── client/          # @hand-sign/client：React 19 + Vite 7 + Tailwind CSS v4 + pdfjs-dist
+│   ├── public/
+│   │   └── favicon.svg                # 墨绿「签」字浏览器标签页图标
 │   └── src/
 │       ├── lib/{api,pdf-viewer,image-preprocess,format}.ts
 │       ├── components/{SignaturePad,PdfPageOverlay,StatusBadge,Modal}.tsx
@@ -103,7 +105,7 @@ hand_sign/
   - 监听端口：`3100`
   - 日志文件：`/Users/liukun/hand_sign/data/stdout.log` 与 `stderr.log`
 - **Cloudflare Tunnel 路由**：
-  - 现有公共 Tunnel 将 `sign.kunpilot.com` 转发至 `http://127.0.0.1:3100`；
+  - 全机公共 Tunnel（云端名称：**`mac-mini`**，状态 `healthy`）将 `sign.kunpilot.com` 转发至 `http://127.0.0.1:3100`；
   - `sign.kunpilot.com` **不套 Cloudflare Access**，以保证外部签署人微信点开 `/sign/:token` 零门槛访问；发起入口 `/` 由后端 `.env` 的 `ADMIN_PASSCODE` 保护。
 - **机密与数据位置（均未入库）**：
   - 环境变量：服务器本地 `/Users/liukun/hand_sign/.env`（权限 `0600`，含 `PORT`、`PUBLIC_BASE_URL`、`ADMIN_PASSCODE`、`DATA_DIR` 等）
